@@ -4,7 +4,7 @@ Replace ``make_calculator`` with the calculator construction used in your
 project.  The Calculator object itself is passed directly to ``run_cbd``.
 """
 
-from cbd import BPCBDParameters, run_bpcbd
+from bpcbd import BPCBDParameters, run_bpcbd
 import torch
 
 
@@ -29,8 +29,8 @@ params = BPCBDParameters(
         rot_sd_stepsize=0.1000,
         rotation_force_metric="norm",
         project_translation_mode=False,
-        translation_turning_stop=False,
-        break_on_nonpositive_secant=False,
+        # translation_turning_stop=False,
+        # break_on_nonpositive_secant=False,
 
          # v7 关键设置
         negative_mode_solver="fallback",
@@ -60,8 +60,8 @@ print('load:', time.time() - start)
 start = time.time()
 result = run_bpcbd(
     calc,
-    input_arc="000068/input.arc",
-    uncm_arc="000068/uncm.arc",
+    input_arc="input.arc",
+    uncm_arc="uncm.arc",
     params=params,
     relax_cell=False, # False for a fixed-cell saddle search
     output_dir="000068",
